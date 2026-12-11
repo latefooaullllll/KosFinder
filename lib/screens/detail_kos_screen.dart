@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../models/kos_model.dart';
 import '../providers/kos_provider.dart';
 import '../utils/helpers.dart';
+import '../providers/auth_provider.dart';
 
 class DetailKosScreen extends StatelessWidget {
   const DetailKosScreen({super.key});
@@ -33,8 +34,10 @@ class DetailKosScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final kos = ModalRoute.of(context)!.settings.arguments as KosModel;
     final kosProvider = context.watch<KosProvider>();
+    final authProvider = context.watch<AuthProvider>();
 
     final isFavorite = kosProvider.isFavorite(kos.id);
+    final isAdmin = authProvider.user?.role == 'admin';
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7F2),
@@ -60,37 +63,38 @@ class DetailKosScreen extends StatelessWidget {
             ),
             tooltip: 'Favorit',
           ),
-          PopupMenuButton<String>(
-            onSelected: (value) {
-              if (value == 'edit') {
-                Navigator.pushNamed(context, '/edit-kos', arguments: kos);
-              } else if (value == 'delete') {
-                _hapusKos(context, kos);
-              }
-            },
-            itemBuilder: (context) => const [
-              PopupMenuItem(
-                value: 'edit',
-                child: Row(
-                  children: [
-                    Icon(Icons.edit_outlined),
-                    SizedBox(width: 10),
-                    Text('Edit Kos'),
-                  ],
+          if (isAdmin)
+            PopupMenuButton<String>(
+              onSelected: (value) {
+                if (value == 'edit') {
+                  Navigator.pushNamed(context, '/edit-kos', arguments: kos);
+                } else if (value == 'delete') {
+                  _hapusKos(context, kos);
+                }
+              },
+              itemBuilder: (context) => const [
+                PopupMenuItem(
+                  value: 'edit',
+                  child: Row(
+                    children: [
+                      Icon(Icons.edit_outlined),
+                      SizedBox(width: 10),
+                      Text('Edit Kos'),
+                    ],
+                  ),
                 ),
-              ),
-              PopupMenuItem(
-                value: 'delete',
-                child: Row(
-                  children: [
-                    Icon(Icons.delete_outline, color: Colors.red),
-                    SizedBox(width: 10),
-                    Text('Hapus Kos', style: TextStyle(color: Colors.red)),
-                  ],
+                PopupMenuItem(
+                  value: 'delete',
+                  child: Row(
+                    children: [
+                      Icon(Icons.delete_outline, color: Colors.red),
+                      SizedBox(width: 10),
+                      Text('Hapus Kos', style: TextStyle(color: Colors.red)),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
         ],
       ),
 
@@ -317,48 +321,50 @@ class DetailKosScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 30),
 
-                  // Tombol edit.
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/edit-kos',
-                          arguments: kos,
-                        );
-                      },
-                      icon: const Icon(Icons.edit_outlined),
-                      label: const Text('Edit Informasi Kos'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF71866B),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                  if (isAdmin) ...[
+                    // Tombol edit.
+                    SizedBox(
+                      width: double.infinity,
+                      height: 48,
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          Navigator.pushNamed(
+                            context,
+                            '/edit-kos',
+                            arguments: kos,
+                          );
+                        },
+                        icon: const Icon(Icons.edit_outlined),
+                        label: const Text('Edit Informasi Kos'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF71866B),
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
-                  // Tombol hapus.
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: OutlinedButton.icon(
-                      onPressed: () => _hapusKos(context, kos),
-                      icon: const Icon(Icons.delete_outline),
-                      label: const Text('Hapus Kos'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Colors.red,
-                        side: const BorderSide(color: Colors.red),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                    // Tombol hapus.
+                    SizedBox(
+                      width: double.infinity,
+                      height: 48,
+                      child: OutlinedButton.icon(
+                        onPressed: () => _hapusKos(context, kos),
+                        icon: const Icon(Icons.delete_outline),
+                        label: const Text('Hapus Kos'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.red,
+                          side: const BorderSide(color: Colors.red),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),

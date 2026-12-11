@@ -92,9 +92,25 @@ class KosFinderApp extends StatelessWidget {
               '/register': (context) => const RegisterScreen(),
               '/home': (context) => const HomeScreen(),
               '/detail': (context) => const DetailKosScreen(),
-              '/add-kos': (context) => const FormKosScreen(),
+              '/add-kos': (context) {
+                final isAdmin =
+                    context.read<AuthProvider>().user?.role == 'admin';
+
+                if (!isAdmin) {
+                  return const HomeScreen();
+                }
+
+                return const FormKosScreen();
+              },
 
               '/edit-kos': (context) {
+                final isAdmin =
+                    context.read<AuthProvider>().user?.role == 'admin';
+
+                if (!isAdmin) {
+                  return const HomeScreen();
+                }
+
                 final kos =
                     ModalRoute.of(context)!.settings.arguments as KosModel;
 

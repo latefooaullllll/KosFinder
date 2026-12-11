@@ -213,6 +213,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final authProvider = context.watch<AuthProvider>();
 
     final daftarKos = kosProvider.filteredKosList;
+    final isAdmin = authProvider.user?.role == 'admin';
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7F2),
@@ -450,15 +451,17 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
 
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          Navigator.pushNamed(context, '/add-kos');
-        },
-        backgroundColor: const Color(0xFF71866B),
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text('Tambah Kos'),
-      ),
+      floatingActionButton: isAdmin
+          ? FloatingActionButton.extended(
+              onPressed: () {
+                Navigator.pushNamed(context, '/add-kos');
+              },
+              backgroundColor: const Color(0xFF71866B),
+              foregroundColor: Colors.white,
+              icon: const Icon(Icons.add),
+              label: const Text('Tambah Kos'),
+            )
+          : null,
     );
   }
 }
