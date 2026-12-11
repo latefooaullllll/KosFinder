@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "470854923639",
+    "project_id": "kosfinder-app-7af24",
+    "storage_bucket": "kosfinder-app-7af24.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:470854923639:android:4a86d007fefc1ea752dd72",
+        "android_client_info": {
+          "package_name": "com.example.kosfinder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-g0fIPsaV-1lh8m5K8uK0FlrmyGhCBtw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
