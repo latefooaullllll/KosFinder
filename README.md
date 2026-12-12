@@ -228,6 +228,16 @@ Contoh struktur dokumen profil Admin:
 
 Jangan mencantumkan kata sandi atau kredensial pribadi akun uji pada repositori publik.
 
+## 5. akun uji
+## Akun Uji
+
+Berikut akun yang dapat digunakan untuk menguji aplikasi KosFinder.
+
+| Jenis Akun | Email | Kata Sandi |
+|---|---|---|
+| User | dokumentasi9876@gmail.com | dokudoku |
+| Admin | dokumentasi29876@email.com | dokumen2 |
+
 ## Pemetaan Materi Praktik ke Berkas dan Halaman
 
 Bagian ini menunjukkan penerapan materi praktik pada proyek KosFinder. Pemetaan digunakan sebagai panduan untuk menunjukkan letak penerapan materi melalui kode program dan tampilan aplikasi ketika presentasi.
